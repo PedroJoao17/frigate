@@ -1,0 +1,37 @@
+mqtt:
+  enabled: false
+
+cameras:
+  camera1:
+    ffmpeg:
+      inputs:
+        - path: http://192.168.0.xxx:yyyy/video
+          input_args: -re -f mjpeg
+          roles:
+            - detect
+            - record
+    detect:
+      width: 640
+      height: 480
+
+  camera2:
+    ffmpeg:
+      inputs:
+        - path: http://192.168.0.xxx:yyyy/video
+          input_args: -re -f mjpeg
+          roles:
+            - detect
+            - record
+    detect:
+      width: 640
+      height: 480
+
+record:
+  enabled: true
+  retain:
+    days: 7
+
+detect:
+  enabled: true
+
+version: 0.16-0
